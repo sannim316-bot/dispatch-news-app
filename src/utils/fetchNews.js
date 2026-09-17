@@ -3,9 +3,11 @@ import { getSampleFor } from "../data/sampleArticles";
 
 const RSS2JSON_ENDPOINT = "https://api.rss2json.com/v1/api.json";
 
-// Set an rss2json.com API key here if you have one — the free tier works
-// without a key at low volume, but a key raises the request ceiling.
-const API_KEY = "";
+// Get a free key at https://rss2json.com/ and paste it below.
+// Without a key, requests are rate-limited to ~10/hour per IP, which is
+// what caused the Play Store review rejection — the reviewer's request
+// got rate-limited and the app fell back to placeholder sample content.
+const API_KEY = "q7e0ecvrrxpgcwfqh51uzoggr6huccbpwkwxhhma";
 
 function normalize(item, category) {
   const cleanDescription = (item.description || "")

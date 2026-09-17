@@ -3,6 +3,7 @@ import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
 import Feed from "./pages/Feed";
 import Bookmarks from "./pages/Bookmarks";
 import ArticleDetail from "./pages/ArticleDetail";
+import About from "./pages/About";
 import BottomNav from "./components/BottomNav";
 import { getStoredTheme, setStoredTheme } from "./utils/storage";
 
@@ -16,6 +17,7 @@ function Shell({ theme, onToggleTheme }) {
         <Route path="/" element={<Feed theme={theme} onToggleTheme={onToggleTheme} />} />
         <Route path="/bookmarks" element={<Bookmarks theme={theme} onToggleTheme={onToggleTheme} />} />
         <Route path="/article/:id" element={<ArticleDetail />} />
+        <Route path="/about" element={<About />} />
       </Routes>
       {!isDetail && <BottomNav />}
     </div>

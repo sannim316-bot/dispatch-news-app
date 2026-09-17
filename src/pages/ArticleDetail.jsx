@@ -1,6 +1,6 @@
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useState } from "react";
-import { timeAgo } from "../utils/time";
+import { timeAgo, absoluteDate } from "../utils/time";
 import { getBookmarks, isBookmarked, toggleBookmark } from "../utils/storage";
 import { CATEGORIES } from "../data/feeds";
 
@@ -64,8 +64,8 @@ export default function ArticleDetail() {
         <div className="detail-body__category">{categoryLabel}</div>
         <h1 className="detail-body__title">{article.title}</h1>
         <div className="detail-body__meta">
-          {article.source}
-          {article.pubDate ? `, ${timeAgo(article.pubDate)}` : ""}
+          Originally published by {article.source}
+          {article.pubDate ? ` — ${absoluteDate(article.pubDate)} (${timeAgo(article.pubDate)})` : ""}
         </div>
         {article.thumbnail && (
           <img
