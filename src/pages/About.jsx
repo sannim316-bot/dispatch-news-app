@@ -10,7 +10,7 @@ function BackIcon() {
 
 // Edit CONTACT_EMAIL below to your real address before rebuilding.
 const CONTACT_EMAIL = "jaytechxlab@gmail.com";
-const PRIVACY_URL = "https://velmor-news-app.vercel.app/privacy-policy.html";
+const PRIVACY_URL = "https://dispatch-news-app.vercel.app/privacy-policy.html";
 
 export default function About() {
   const navigate = useNavigate();
