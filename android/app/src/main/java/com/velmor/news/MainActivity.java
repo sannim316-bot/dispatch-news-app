@@ -1,4 +1,4 @@
-package com.dispatch.news;
+package com.velmor.news;
 
 import com.getcapacitor.BridgeActivity;
 

@@ -51,7 +51,7 @@ export default function Header({
   return (
     <header className="app-header">
       <div className="app-header__row">
-        <span className="app-header__mark">Dispatch</span>
+        <span className="app-header__mark">Velmor</span>
         <div className="app-header__actions">
           <Link to="/about" className="icon-btn" aria-label="About and contact">
             <InfoIcon />

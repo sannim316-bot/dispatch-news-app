@@ -4,12 +4,12 @@ export const SAMPLE_ARTICLES = {
   world: [
     {
       id: "sample-world-1",
-      title: "Welcome to Dispatch",
+      title: "Welcome to Velmor",
       description:
-        "This is a placeholder story. Once Dispatch connects to the internet, this space fills with live World headlines.",
+        "        This is a placeholder story. Once Velmor connects to the internet, this space fills with live World headlines.",
       link: "",
       pubDate: new Date().toISOString(),
-      source: "Dispatch",
+      source: "Velmor",
       category: "world",
     },
   ],

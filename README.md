@@ -1,4 +1,4 @@
-# Dispatch — news feed app
+# Velmor — news feed app
 
 A React + Vite news reader. Pulls live headlines from public RSS feeds (via
 rss2json), caches them so the last-seen feed works offline, lets you bookmark
@@ -67,8 +67,8 @@ Then:
 
 ## App identity
 
-- App name: **Dispatch**
-- Package ID: `com.dispatch.news` (set in `capacitor.config.ts` — change
+- App name: **Velmor**
+- Package ID: `com.velmor.news` (set in `capacitor.config.ts` — change
   before your first Play Console upload if you want a different one; it
   can't be changed after you publish)
 
@@ -79,5 +79,5 @@ Then:
   content when there's no connection, which reviewers like to see.
 - Consider adding a short privacy policy page (a static link is enough)
   since Play Console asks for one even for apps that store no personal
-  data — you can note that Dispatch stores only bookmarks and preferences
+  data — you can note that Velmor stores only bookmarks and preferences
   locally on-device and sends no personal data anywhere.

@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import "./DispatchCommunity.css";
+import "./VelmorCommunity.css";
 
-const ENDPOINT = "https://app-link-manager.vercel.app/api/settings?app=dispatch";
-const CACHE_KEY = "dispatch:community-links:v1";
+const ENDPOINT = "https://app-link-manager.vercel.app/api/settings?app=velmor";
+const CACHE_KEY = "velmor:community-links:v1";
 const EMPTY = { whatsapp: "", telegram: "" };
 
 export function validateCommunityLinks(record) {
-  if (record?.app_id !== "dispatch" || !record.links) throw new Error("Invalid app settings");
+  if (record?.app_id !== "velmor" || !record.links) throw new Error("Invalid app settings");
   const result = {};
   for (const key of ["whatsapp", "telegram"]) {
     const value = record.links[key];
@@ -37,7 +37,7 @@ function ChannelIcon({ channel }) {
   );
 }
 
-export default function DispatchCommunity() {
+export default function VelmorCommunity() {
   const [links, setLinks] = useState(cachedLinks);
 
   useEffect(() => {
@@ -54,7 +54,7 @@ export default function DispatchCommunity() {
         const next = validateCommunityLinks(await response.json());
         if (!disposed) {
           setLinks(next);
-          try { localStorage.setItem(CACHE_KEY, JSON.stringify({ app_id: "dispatch", links: next })); }
+          try { localStorage.setItem(CACHE_KEY, JSON.stringify({ app_id: "velmor", links: next })); }
           catch { /* Storage is optional. */ }
         }
       } catch { /* Keep the last working destinations when offline. */ }
@@ -74,37 +74,37 @@ export default function DispatchCommunity() {
   }, []);
 
   return (
-    <section className="dispatch-community" aria-labelledby="dispatch-community-title">
-      <div className="dispatch-community__topline">
-        <span className="dispatch-community__eyebrow">BEYOND THE HEADLINES</span>
-        <span className="dispatch-community__edition">THE COMMUNITY EDITION</span>
+    <section className="velmor-community" aria-labelledby="velmor-community-title">
+      <div className="velmor-community__topline">
+        <span className="velmor-community__eyebrow">BEYOND THE HEADLINES</span>
+        <span className="velmor-community__edition">THE COMMUNITY EDITION</span>
       </div>
-      <div className="dispatch-community__intro">
-        <h2 id="dispatch-community-title">Good stories.<br /><em>Better connections.</em></h2>
-        <p>Join the Dispatch community. Get to know us, stay in the loop, and be part of what comes next.</p>
+      <div className="velmor-community__intro">
+        <h2 id="velmor-community-title">Good stories.<br /><em>Better connections.</em></h2>
+        <p>Join the Velmor community. Get to know us, stay in the loop, and be part of what comes next.</p>
       </div>
-      <div className="dispatch-community__channels">
+      <div className="velmor-community__channels">
         {[
           { id: "whatsapp", name: "WhatsApp", description: "Stay close to the conversation", action: "Join on WhatsApp" },
-          { id: "telegram", name: "Telegram", description: "Keep Dispatch within reach", action: "Join on Telegram" },
+          { id: "telegram", name: "Telegram", description: "Keep Velmor within reach", action: "Join on Telegram" },
         ].map(channel => (
-          <div className={`dispatch-community__channel dispatch-community__channel--${channel.id}`} key={channel.id}>
-            <div className="dispatch-community__channel-heading">
-              <span className="dispatch-community__icon"><ChannelIcon channel={channel.id} /></span>
-              <span className="dispatch-community__channel-name">{channel.name}</span>
+          <div className={`velmor-community__channel velmor-community__channel--${channel.id}`} key={channel.id}>
+            <div className="velmor-community__channel-heading">
+              <span className="velmor-community__icon"><ChannelIcon channel={channel.id} /></span>
+              <span className="velmor-community__channel-name">{channel.name}</span>
             </div>
             <p>{channel.description}</p>
             {links[channel.id] ? (
-              <a href={links[channel.id]} target="_blank" rel="noopener noreferrer" className="dispatch-community__join">
+              <a href={links[channel.id]} target="_blank" rel="noopener noreferrer" className="velmor-community__join">
                 {channel.action}<span aria-hidden="true">↗</span>
               </a>
             ) : (
-              <span className="dispatch-community__pending">Channel coming soon</span>
+              <span className="velmor-community__pending">Channel coming soon</span>
             )}
           </div>
         ))}
       </div>
-      <div className="dispatch-community__footer"><span className="dispatch-community__dot" aria-hidden="true" />Stay informed. Stay connected.</div>
+      <div className="velmor-community__footer"><span className="velmor-community__dot" aria-hidden="true" />Stay informed. Stay connected.</div>
     </section>
   );
 }

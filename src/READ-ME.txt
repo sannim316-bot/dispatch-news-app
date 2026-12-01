@@ -1,0 +1,19 @@
+VELMOR COMMUNITY CARD — THREE FILES
+
+Copy the src folder into your cloned Velmor project (the folder with package.json). Merge the folders and replace Feed.jsx when asked.
+
+Files:
+src/components/VelmorCommunity.jsx (new)
+src/components/VelmorCommunity.css (new)
+src/pages/Feed.jsx (replace)
+
+The original feed is preserved. Only one import and one community card are added to Feed.jsx. Do not replace index.css, App.jsx, or Android files.
+
+In your existing App Link Manager, click + Add app, enter Velmor as the name and velmor as the unique ID. If velmor already exists, select it. Enter HTTPS WhatsApp and Telegram destinations and save changes. The card fetches /api/settings?app=velmor from https://app-link-manager.vercel.app . It checks on mount, focus, reconnection, and every 30 seconds while visible. Invalid responses keep the last working links; blank saved links disable the corresponding button. Before setup, the channels show Coming soon. Do not put admin credentials in these files.
+
+Preview: npm run dev
+Build check: npm run build
+After previewing, commit and push these files to your GitHub repository.
+Before your Android update: npm run build, then npx cap sync android.
+
+Validation: production web build passed; URL validation checked. Browser/device visual testing was not available in this environment. No new dependencies.

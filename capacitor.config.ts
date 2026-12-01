@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.dispatch.news',
-  appName: 'Dispatch',
+  appId: 'com.velmor.news',
+  appName: 'Velmor',
   webDir: 'dist'
 };
 

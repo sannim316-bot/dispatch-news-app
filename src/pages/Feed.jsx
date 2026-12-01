@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Header from "../components/Header";
 import ArticleRow from "../components/ArticleRow";
-import DispatchCommunity from "../components/DispatchCommunity";
+import VelmorCommunity from "../components/VelmorCommunity";
 import { CATEGORIES, DEFAULT_CATEGORY } from "../data/feeds";
 import { loadCategory } from "../utils/fetchNews";
 import { getBookmarks, toggleBookmark } from "../utils/storage";
@@ -79,7 +79,7 @@ export default function Feed({ theme, onToggleTheme }) {
       />
 
       <div className="feed-list">
-        <DispatchCommunity />
+        <VelmorCommunity />
 
         {status === "loading" && (
           <p className="status-line">

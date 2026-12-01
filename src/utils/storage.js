@@ -1,6 +1,6 @@
-const BOOKMARKS_KEY = "dispatch:bookmarks";
-const CACHE_PREFIX = "dispatch:cache:";
-const THEME_KEY = "dispatch:theme";
+const BOOKMARKS_KEY = "velmor:bookmarks";
+const CACHE_PREFIX = "velmor:cache:";
+const THEME_KEY = "velmor:theme";
 const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
 
 function safeParse(raw, fallback) {

@@ -9,8 +9,8 @@ function BackIcon() {
 }
 
 // Edit CONTACT_EMAIL below to your real address before rebuilding.
-const CONTACT_EMAIL = "sannim316@gmail.com";
-const PRIVACY_URL = "https://dispatch-news-app.vercel.app/privacy-policy.html";
+const CONTACT_EMAIL = "jaytechxlab@gmail.com";
+const PRIVACY_URL = "https://velmor-news-app.vercel.app/privacy-policy.html";
 
 export default function About() {
   const navigate = useNavigate();
@@ -23,11 +23,11 @@ export default function About() {
         </button>
       </div>
       <div className="detail-body">
-        <h1 className="detail-body__title">About Dispatch</h1>
+        <h1 className="detail-body__title">About Velmor</h1>
         <p className="detail-body__desc" style={{ marginBottom: 24 }}>
-          Dispatch is a news reader that gathers current headlines from
+          Velmor is a news reader that gathers current headlines from
           established publishers — including BBC News and TechCrunch — and
-          links out to the original article for full stories. Dispatch does
+          links out to the original article for full stories. Velmor does
           not write or publish news itself; every story links back to its
           original publisher, credited by name on each article.
         </p>

@@ -1,0 +1,147 @@
+/* Scoped to the community card; Velmor's existing layout stays intact. */
+.velmor-community {
+  --dc-green: #126b46;
+  --dc-blue: #175f8d;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 20px 0 26px;
+  padding: 24px;
+  border: 1px solid var(--line, #e2dfd6);
+  border-radius: 18px;
+  background: var(--paper-raised, #fff);
+  color: var(--ink, #1c1b19);
+  box-shadow: 0 8px 28px rgb(30 30 20 / 4%);
+}
+.velmor-community::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #126b46, #175f8d);
+}
+.velmor-community::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 210px;
+  height: 210px;
+  right: -100px;
+  top: -115px;
+  border: 28px solid rgb(150 160 140 / 7%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.velmor-community__topline { display: flex; flex-wrap: wrap; gap: 7px 16px; justify-content: space-between; }
+.velmor-community__eyebrow { color: var(--accent-warm, #a85c32); font-size: 9px; font-weight: 700; letter-spacing: 1.6px; line-height: 1.6; }
+.velmor-community__edition { color: var(--ink-soft, #6b6759); font-size: 8px; letter-spacing: 1.2px; line-height: 1.8; }
+.velmor-community__intro h2 { margin: 20px 0 12px; font-family: "Newsreader", Georgia, serif; font-size: clamp(29px, 7vw, 38px); font-weight: 500; line-height: 1.06; letter-spacing: -.8px; }
+.velmor-community__intro em { color: var(--accent-warm, #a85c32); font-weight: 400; }
+.velmor-community__intro p { margin: 0; max-width: 410px; font-size: 12.5px; line-height: 1.8; color: var(--ink-soft, #6b6759); }
+.velmor-community__channels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+.velmor-community__channel { padding: 16px; border: 1px solid var(--line, #e2dfd6); border-radius: 12px; background: var(--paper, #f7f5f0); min-width: 0; }
+.velmor-community__channel-heading { display: flex; align-items: center; gap: 9px; }
+.velmor-community__icon { display: grid; place-items: center; width: 31px; height: 31px; flex: 0 0 31px; background: #e0f0e7; color: var(--dc-green); border-radius: 9px; }
+.velmor-community__icon svg { width: 20px; height: 20px; }
+.velmor-community__channel--telegram .velmor-community__icon { background: #dfedf6; color: var(--dc-blue); }
+.velmor-community__channel-name { font-size: 13px; font-weight: 600; }
+.velmor-community__channel p { margin: 12px 0 14px; color: var(--ink-soft, #6b6759); font-size: 11px; line-height: 1.6; }
+.velmor-community__join { display: flex; align-items: center; justify-content: space-between; gap: 7px; min-height: 42px; padding: 10px 11px; border-radius: 8px; background: var(--dc-green); color: #fff; text-decoration: none; font-size: 11px; font-weight: 600; line-height: 1.4; transition: transform .15s ease, filter .15s ease; }
+.velmor-community__channel--telegram .velmor-community__join { background: var(--dc-blue); }
+.velmor-community__join span { font-size: 16px; }
+.velmor-community__join:hover { filter: brightness(1.12); transform: translateY(-2px); }
+.velmor-community__join:focus-visible { outline: 3px solid var(--accent, #2f4858); outline-offset: 3px; }
+.velmor-community__pending { display: flex; align-items: center; min-height: 42px; font-size: 11px; color: var(--ink-soft, #6b6759); border-top: 1px dashed var(--line, #e2dfd6); }
+.velmor-community__footer { display: flex; align-items: center; gap: 7px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line, #e2dfd6); font-size: 10px; color: var(--ink-soft, #6b6759); letter-spacing: .15px; }
+.velmor-community__dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent-warm, #a85c32); flex-shrink: 0; }
+@media (max-width: 380px) {
+  .velmor-community { padding: 20px 16px; }
+  .velmor-community__channels { grid-template-columns: 1fr; }
+  .velmor-community__channel p { margin: 8px 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .velmor-community__join { transition: none; } }
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .velmor-community {
+    margin: 14px 0 20px;
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .velmor-community__topline {
+    gap: 6px;
+  }
+
+  .velmor-community__edition {
+    display: none;
+  }
+
+  .velmor-community__intro h2 {
+    margin-top: 14px;
+    font-size: clamp(27px, 7.5vw, 34px);
+    line-height: 1.12;
+    letter-spacing: -0.6px;
+  }
+
+  .velmor-community__intro p {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .velmor-community__channels {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .velmor-community__channel {
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  .velmor-community__channel-name {
+    font-size: 14px;
+  }
+
+  .velmor-community__icon {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+  }
+
+  .velmor-community__channel p {
+    margin: 8px 0 12px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .velmor-community__join {
+    min-height: 48px;
+    padding: 12px 14px;
+    font-size: 13px;
+    border-radius: 9px;
+  }
+
+  .velmor-community__pending {
+    min-height: 44px;
+    font-size: 12px;
+  }
+
+  .velmor-community__footer {
+    margin-top: 14px;
+    padding-top: 12px;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+}
+
+@media (hover: none) {
+  .velmor-community__join:hover {
+    transform: none;
+    filter: none;
+  }
+
+  .velmor-community__join:active {
+    filter: brightness(0.92);
+  }
+}
